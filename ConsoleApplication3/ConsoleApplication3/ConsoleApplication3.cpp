@@ -194,6 +194,7 @@ Result muller(ComplexFunc f, C x0, C x1, C x2) {
             return { x2,i - 1,step,abs(c),"failed" };
         C x_next = x2 - 2.0 * c / denom;
         step = abs(x_next - x2);
+        save_step(i, x_next, step, abs(f(x_next)));
         if (diverged(x_next))
             return { x_next,i,step,abs(f(x_next)),"diverged" };
         if (abs(f(x_next)) == 0 || step < eps)
@@ -217,6 +218,7 @@ void print(string method, Result r) {
 
 void run(string name, Func f, Func g, Func df, ComplexFunc cf,
     double a, double b, double x0) {
+    current_problem = name;
     current_problem = name;
     cout << "\n========== " << name << " (Set D) ==========\n\n";
     current_method = "Bisection";
@@ -256,5 +258,7 @@ int main() {
     run("P3", f3, g3, df3, complex3, 3, 5.5, 5.5);
     next_problem();
     run("P4", f4, g4, df4, complex4, -5, 5, -3);
+    steps_csv.close();
+    cout << "\nIteration data saved to steps.csv\n";
     return 0;
 }
