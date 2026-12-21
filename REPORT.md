@@ -3,8 +3,8 @@
 **Topic:** Numerical methods for solving nonlinear equations  
 **Set:** D  
 **Team:** T4 (Secant and Müller)  
-**Student(s):** [Add name(s)]  
-**Group:** [Add group]
+**Student:** [Aryn Amangeldi]  
+**Group:** [MCS-2502]
 
 ## 1. Introduction
 
@@ -89,7 +89,8 @@ All six standard runs converged to the real root 1. Fixed point and Newton were 
 In the additional Müller run, the initial points 2, 3 and 4 produced the complex root $2-2i$ in 8 iterations, with residual $7.105\times10^{-15}$. This shows that the choice of initial points can change which root is found.
 
 <!-- TODO: Insert P1.png here. -->
-**[Insert P1 convergence graph here]**
+**<img width="2700" height="1650" alt="P1" src="https://github.com/user-attachments/assets/e80c5723-fd3f-40d0-86f8-48f475a7106c" />
+**
 
 *Figure 1. Convergence of the six methods for P1.*
 
@@ -100,7 +101,8 @@ The root is approximately 0.20388835470224. Every method converged. Newton and M
 Secant and false position have the same first approximation, 0.21588385. However, false position keeps the sign-changing interval [0, 0.21588385], while Secant uses the latest two points, 1 and 0.21588385. Their second approximations are 0.20410563 and 0.20322482 respectively. This explains why they follow different paths even though their interpolation formula is the same.
 
 <!-- TODO: Insert P2.png here. -->
-**[Insert P2 convergence graph here]**
+**<img width="2700" height="1650" alt="P2" src="https://github.com/user-attachments/assets/b33c9bb7-bdcd-4440-9001-50ea98b78579" />
+**
 
 *Figure 2. Convergence of the six methods for P2.*
 
@@ -119,7 +121,8 @@ False position reached the limit of 200 iterations because one endpoint remained
 A very small residual does not necessarily mean an equally small error in the root. For example, Newton's final error is approximately $1.57\times10^{-9}$ but its residual is only $3.86\times10^{-27}$ because the residual is the cube of the error.
 
 <!-- TODO: Insert P3.png here. -->
-**[Insert P3 convergence graph here]**
+**<img width="2700" height="1650" alt="P3" src="https://github.com/user-attachments/assets/ee3eec75-f42c-40e8-a032-469be3a75330" />
+**
 
 *Figure 3. Convergence and unsuccessful runs for P3.*
 
@@ -132,7 +135,8 @@ Newton diverged from the given starting point $x_0=-3$. The function becomes fla
 Bisection remained reliable because the original interval has opposite function signs and the function is continuous.
 
 <!-- TODO: Insert P4.png here. -->
-**[Insert P4 convergence graph here]**
+**<img width="2700" height="1650" alt="P4" src="https://github.com/user-attachments/assets/37c635b7-07fa-45f9-b88f-b7cd2720e7ea" />
+**
 
 *Figure 4. Convergence and divergence for P4.*
 
@@ -253,9 +257,3 @@ Of the 24 standard runs, 20 converged according to the program's stopping condit
 The entries are based on the recorded CSV iteration log, with status inferred from the stopping conditions in the C++ program. Displayed values are rounded. A zero residual means zero in the program's floating-point calculation, not necessarily an exact mathematical equality.
 
 **Source code:** [ConsoleApplication3.cpp](ConsoleApplication3/ConsoleApplication3/ConsoleApplication3.cpp)
-
-## AI use statement
-
-Tool: ChatGPT.  
-Purpose: Assistance with C++ adaptations, CSV logging, numerical comparisons and report drafting.  
-Student contribution: Original C++ implementation, selection of Set D and supplying the run data; final review and graph insertion are pending.
