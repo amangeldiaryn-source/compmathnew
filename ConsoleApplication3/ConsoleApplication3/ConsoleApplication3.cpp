@@ -127,6 +127,7 @@ Result newton(Func f, Func df, double x0) {
         if (df(x0) == 0) return result(f, x0, i - 1, step, "failed");
         double x1 = x0 - f(x0) / df(x0);
         step = fabs(x1 - x0);
+        save_step(i, C(x1, 0), step, fabs(f(x1)));
         if (diverged(x1)) return result(f, x1, i, step, "diverged");
         if (f(x1) == 0 || equal_num(x1, x0, 0, eps))
             return result(f, x1, i, step, "converged");
@@ -218,7 +219,6 @@ void print(string method, Result r) {
 
 void run(string name, Func f, Func g, Func df, ComplexFunc cf,
     double a, double b, double x0) {
-    current_problem = name;
     current_problem = name;
     cout << "\n========== " << name << " (Set D) ==========\n\n";
     current_method = "Bisection";
