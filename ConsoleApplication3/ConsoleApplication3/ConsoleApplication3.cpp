@@ -3,6 +3,8 @@
 #include <complex>
 #include <iomanip>
 #include <string>
+#include <fstream>
+#include <limits>
 using namespace std;
 
 const double eps = 1e-9;
@@ -52,6 +54,19 @@ double g4(double x) { return x - f4(x); }
 double df4(double x) { return 1 / (1 + (x + 1) * (x + 1)); }
 C complex4(C x) { return atan(x + 1.0); }
 
+ofstream steps_csv;
+string current_problem, current_method;
+
+void save_step(int iteration, C x, double step, double residual) {
+    if (!steps_csv.is_open()) return;
+    steps_csv << current_problem << "," << current_method << "," << iteration << ","
+              << x.real() << "," << x.imag() << ",";
+    if (isfinite(step) && step >= 0) steps_csv << step;
+    steps_csv << ",";
+    if (isfinite(residual)) steps_csv << residual;
+    steps_csv << "\n";
+}
+
 struct Result {
     C x;
     int iterations;
@@ -80,6 +95,7 @@ Result mid(Func f, double a, double b) {
     for (int i = 1; i <= max_iter; i++) {
         c = (a + b) / 2;
         step = i > 1 ? fabs(c - prev) : -1;
+        save_step(i, C(c, 0), step, fabs(f(c)));
         if (diverged(c)) return result(f, c, i, step, "diverged");
         if (f(c) == 0 || (i > 1 && equal_num(c, prev, 0, eps)))
             return result(f, c, i, step, "converged");
@@ -95,6 +111,7 @@ Result fixedpoint(Func f, Func g, double x0) {
     for (int i = 1; i <= max_iter; i++) {
         double x1 = g(x0);
         step = fabs(x1 - x0);
+        save_step(i, C(x1, 0), step, fabs(f(x1)));
         if (diverged(x1)) return result(f, x1, i, step, "diverged");
         if (f(x1) == 0 || equal_num(x1, x0, 0, eps))
             return result(f, x1, i, step, "converged");
@@ -127,6 +144,7 @@ Result secant(Func f, double x0, double x1) {
         if (denom == 0) return result(f, x1, i - 1, step, "failed");
         double x_next = x1 - f1 * (x1 - x0) / denom;
         step = fabs(x_next - x1);
+        save_step(i, C(x_next, 0), step, fabs(f(x_next)));
         if (diverged(x_next)) return result(f, x_next, i, step, "diverged");
         if (f(x_next) == 0 || equal_num(x_next, x1, 0, eps))
             return result(f, x_next, i, step, "converged");
@@ -147,6 +165,7 @@ Result false_position(Func f, double a, double b) {
         if (denom == 0) return result(f, xr, i - 1, step, "failed");
         xr = (a * fb - b * fa) / denom;
         step = i > 1 ? fabs(xr - prev) : -1;
+        save_step(i, C(xr, 0), step, fabs(f(xr)));
         if (diverged(xr)) return result(f, xr, i, step, "diverged");
         double fr = f(xr);
         if (fr == 0 || (i > 1 && equal_num(xr, prev, 0, eps)))
@@ -198,12 +217,19 @@ void print(string method, Result r) {
 
 void run(string name, Func f, Func g, Func df, ComplexFunc cf,
     double a, double b, double x0) {
+    current_problem = name;
     cout << "\n========== " << name << " (Set D) ==========\n\n";
+    current_method = "Bisection";
     print("Bisection", mid(f, a, b));
+    current_method = "False position";
     print("False position", false_position(f, a, b));
+    current_method = "Fixed point";
     print("Fixed point", fixedpoint(f, g, x0));
+    current_method = "Secant";
     print("Secant", secant(f, a, b));
+    current_method = "Newton-Raphson";
     print("Newton-Raphson", newton(f, df, x0));
+    current_method = "Muller";
     print("Muller", muller(cf, a, (a + b) / 2, b));
 }
 
@@ -214,7 +240,15 @@ void next_problem() {
 
 int main() {
     cout << setprecision(15);
+    // File is saved in Visual Studio's current working directory.
+    steps_csv.open("steps.csv");
+    if (!steps_csv) cerr << "Could not open steps.csv for writing.\n";
+    else {
+        steps_csv << setprecision(17);
+        steps_csv << "problem,method,iteration,x_real,x_imag,step,residual\n";
+    }
     run("P1", totalfunc1, totalfunc2, darfunc, complex1, -0.5, 3, 2.2);
+    current_method = "Muller (extra start)";
     print("Muller (extra start)", muller(complex1, 2, 3, 4));
     next_problem();
     run("P2", f2, g2, df2, complex2, 0, 1, 0.5);
