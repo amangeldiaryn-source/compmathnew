@@ -90,6 +90,8 @@ In the additional Müller run, the initial points 2, 3 and 4 produced the comple
 
 <!-- TODO: Insert P1.png here. -->
 **<img width="2700" height="1650" alt="P1" src="https://github.com/user-attachments/assets/e80c5723-fd3f-40d0-86f8-48f475a7106c" />
+<img width="1135" height="722" alt="image" src="https://github.com/user-attachments/assets/27ad726c-92b9-4b45-987e-1bfb67b69909" />
+
 **
 
 *Figure 1. Convergence of the six methods for P1.*
@@ -259,5 +261,7 @@ The entries are based on the recorded CSV iteration log, with status inferred fr
 **Source code:** [ConsoleApplication3.cpp](ConsoleApplication3/ConsoleApplication3/ConsoleApplication3.cpp)
 <img width="1046" height="558" alt="image" src="https://github.com/user-attachments/assets/6bf0a4b3-fec8-450b-81a4-e84ac1024a6f" />
 <img width="1137" height="617" alt="image" src="https://github.com/user-attachments/assets/001599be-62c7-4c8a-ab6b-549a0c9cb546" />
+<img width="301" height="547" alt="image" src="https://github.com/user-attachments/assets/eb59a5f0-3af3-431f-a33a-20f0675b20e9" />
+
 
 
