@@ -257,3 +257,7 @@ Of the 24 standard runs, 20 converged according to the program's stopping condit
 The entries are based on the recorded CSV iteration log, with status inferred from the stopping conditions in the C++ program. Displayed values are rounded. A zero residual means zero in the program's floating-point calculation, not necessarily an exact mathematical equality.
 
 **Source code:** [ConsoleApplication3.cpp](ConsoleApplication3/ConsoleApplication3/ConsoleApplication3.cpp)
+<img width="1046" height="558" alt="image" src="https://github.com/user-attachments/assets/6bf0a4b3-fec8-450b-81a4-e84ac1024a6f" />
+<img width="1137" height="617" alt="image" src="https://github.com/user-attachments/assets/001599be-62c7-4c8a-ab6b-549a0c9cb546" />
+
+
